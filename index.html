@@ -1,61 +1,118 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <title>DRXZ MODS</title>
-
-    <link rel="stylesheet" href="style.css">
-
-
-    <!-- Font Awesome -->
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DRXZ MODS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
+<header class="navbar">
+<div class="nav-left">
+<h2 class="logo">DRXZ MODS</h2>
+<nav>
+<a href="/">Home</a>
+<a href="/explore.html">Explorar</a>
+<a href="/samp.html">GTA SA</a>
+<a href="/minecraft.html">Minecraft</a>
+<a href="/partnership.html">Parcerias</a>
+</nav>
+</div>
 
-<div class="bg-effects"></div>
+<div class="nav-search">
+<input type="text" placeholder="Buscar mods, autores e jogos" id="searchTop">
+</div>
 
-<header class="hero">
-    <div class="hero-content">
-        <img src="girl.png" alt="Imagem destaque" class="hero-img">
-        <h1>DRXZ MODS</h1>
-        <p>Mods de jogos você encontra aqui</p>
+<div class="nav-right" id="authArea">
+<a href="/login.html" class="btn">Entrar</a>
+</div>
 
-        <div class="hero-links">
-            <a href="https://discord.gg/9MVNqp3FrT" target="_blank">
-                <i class="fa-brands fa-discord"></i> Discord
-            </a>
-            <a href="https://www.youtube.com/@zdraxzintotoso" target="_blank">
-                <i class="fa-brands fa-youtube"></i> YouTube
-            </a>
-        </div>
-    </div>
+<div class="nav-user" id="userBar" style="display:none" onclick="toggleUserMenu(event)">
+<div class="user-trigger">
+<img id="userAvatar" class="user-avatar" alt="Avatar">
+<span class="user-name" id="userEmail"></span>
+</div>
+
+<div class="dropdown">
+<a data-own-profile-link href="/profile.html">Meu perfil</a>
+<a href="/explore.html">Explorar mods</a>
+<a data-favorites-link href="/profile.html#favoritos">Favoritos</a>
+<a data-admin-link href="/admin.html" style="display:none">Painel admin</a>
+<a href="#" onclick="logout()">Sair</a>
+</div>
+</div>
 </header>
 
-<main class="mods">
+<section class="hero">
+<div class="hero-content">
+<h1>DRXZ MODS</h1>
+<p>Os mods mais brabos dos games, tudo em um so lugar.</p>
+</div>
+</section>
 
-    <div class="mod">
-        <img src="samp.png" alt="SA-MP">
-        <h2>SA-MP</h2>
-        <p>Mods e conteúdos para SA-MP.</p>
-        <a href="samp.html" class="acessar">
-            <i class="fa-solid fa-folder-open"></i> Acessar
-        </a>
-    </div>
+<section class="popular-section">
+<div class="explore-header">
+<div>
+<h2>Mods em destaque</h2>
+<p class="section-subtitle">Os mods que mais chamaram atencao da comunidade aparecem primeiro aqui.</p>
+</div>
+</div>
+<div id="featured-mods" class="games"></div>
+</section>
 
-    <div class="mod">
-        <img src="minezin.png" alt="Minecraft">
-        <h2>Minecraft</h2>
-        <p>Mods e conteúdos para Minecraft.</p>
-        <a href="minecraft.html" class="acessar">
-            <i class="fa-solid fa-folder-open"></i> Acessar
-        </a>
-    </div>
+<section class="category-section">
+<div class="explore-header">
+<div>
+<h2 class="section-title">Categorias</h2>
+<p class="section-subtitle">Entre direto na area do jogo que voce quer explorar.</p>
+</div>
+</div>
+<div class="category-grid">
+<a href="/samp.html" class="category-card">
+<img src="/img/samp.png" alt="GTA SA">
+<div class="category-overlay">
+<h3>GTA SA</h3>
+<p>Mods aprovados para SA-MP, MTA e todo o universo San Andreas.</p>
+</div>
+</a>
 
-</main>
+<a href="/minecraft.html" class="category-card">
+<img src="/img/minezin.png" alt="Minecraft">
+<div class="category-overlay">
+<h3>Minecraft</h3>
+<p>Pacotes recentes, criadores em destaque e mods em alta.</p>
+</div>
+</a>
+</div>
+</section>
 
+<section class="recent-section">
+<div class="explore-header">
+<div>
+<h2>Explorar mods</h2>
+<p class="section-subtitle">Uma aba unica com todos os mods do site juntos, sem separar por jogo.</p>
+</div>
+<a href="/explore.html" class="ghost-btn">Abrir aba completa</a>
+</div>
+<div class="explore-toolbar">
+<input type="text" id="searchMods" placeholder="Filtrar por nome, descricao, autor ou jogo" class="search-bar">
+<select id="homeSort">
+<option value="recent">Mais recentes</option>
+<option value="popular">Mais baixados</option>
+<option value="rating">Melhor avaliados</option>
+</select>
+</div>
+<div id="recent-mods" class="games"></div>
+</section>
+
+<footer>
+<p>DRXZ MODS centraliza criadores, aprovacoes e perfis da comunidade em um so lugar.</p>
+</footer>
+
+<script src="/js/home-mods.js"></script>
+<script src="/js/auth.js"></script>
 </body>
 </html>
-
-
-

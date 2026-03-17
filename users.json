@@ -1,0 +1,40 @@
+[
+  {
+    "id": 1,
+    "username": "drax",
+    "email": "marcospau...@gmail.com",
+    "password": "$2a$10$Ofg1JUkROerlGifKJx45uub2uYLeYv7BqEYb.aCCyloPOw/SlzKjS",
+    "oauthAccounts": [],
+    "role": "master_admin",
+    "canPost": true,
+    "profile": {
+      "displayName": "drax",
+      "bio": "",
+      "accentColor": "#9c4dff",
+      "avatarUrl": "/uploads/1773711161136-443293.jpg",
+      "coverUrl": "/uploads/1773711161139-761856.jpg",
+      "discord": "",
+      "youtube": "",
+      "location": ""
+    }
+  },
+  {
+    "id": 2,
+    "username": "roberto",
+    "email": "seusilva@gmail.com",
+    "password": "$2a$10$MiXN2CnesTte6pFhVtP53ex6Mr3mhafnhspDhCH9El8RRL/AYcp62",
+    "oauthAccounts": [],
+    "role": "user",
+    "canPost": true,
+    "profile": {
+      "displayName": "roberto",
+      "bio": "",
+      "accentColor": "#9c4dff",
+      "avatarUrl": "",
+      "coverUrl": "",
+      "discord": "",
+      "youtube": "",
+      "location": ""
+    }
+  }
+]

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Area Minecraft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="navbar">
+<div class="nav-left">
+<h2 class="logo">DRXZ MODS</h2>
+<nav>
+<a href="/">Home</a>
+<a href="/explore.html">Explorar</a>
+<a href="/samp.html">GTA SA</a>
+<a href="/minecraft.html">Minecraft</a>
+<a href="/partnership.html">Parcerias</a>
+</nav>
+</div>
+
+<div class="nav-right" id="authArea">
+<a href="/login.html" class="btn">Entrar</a>
+</div>
+
+<div class="nav-user" id="userBar" style="display:none">
+<div class="user-trigger">
+<span>Logado como</span>
+<span id="userEmail"></span>
+</div>
+</div>
+</header>
+
+<section class="hero no-bg">
+<div class="hero-content">
+<span class="hero-kicker">Minecraft</span>
+<h1>Minecraft</h1>
+<p>Encontre mods, addons, packs e mapas com um catalogo mais simples e facil de entender.</p>
+</div>
+</section>
+
+<main class="game-shell simple-game-shell">
+<section class="hub-panel simple-hero-panel">
+<div class="simple-hero-content">
+<div>
+<p class="muted">Destaque da semana</p>
+<h2 id="featuredTitle">Carregando destaque...</h2>
+<p id="featuredText">Separando os melhores conteudos para voce bater o olho e abrir rapido.</p>
+<div class="spotlight-actions">
+<a id="featuredButton" href="#" class="btn">Abrir destaque</a>
+</div>
+</div>
+<div class="simple-stats-grid">
+<div class="mini-stat"><strong id="modsCount">0</strong><span>mods</span></div>
+<div class="mini-stat"><strong id="downloadsCount">0</strong><span>downloads</span></div>
+<div class="mini-stat"><strong id="creatorsCount">0</strong><span>criadores</span></div>
+</div>
+</div>
+</section>
+
+<section class="hub-panel simple-section">
+<div class="simple-section-head">
+<div>
+<h2>Explorar mods</h2>
+<p class="muted">Busque, filtre e abra os mods sem precisar cacar informacao em varias areas da tela.</p>
+</div>
+</div>
+
+<div class="simple-toolbar">
+<input id="gameSearch" class="search-bar" placeholder="Buscar por mod, autor ou creditos">
+<select id="sortSelect">
+<option value="recent">Mais recentes</option>
+<option value="popular">Mais baixados</option>
+<option value="rating">Melhor avaliados</option>
+</select>
+</div>
+
+<div class="quick-filters simple-filters">
+<button class="quick-filter active" data-filter="all">Tudo</button>
+<button class="quick-filter" data-filter="popular">Em alta</button>
+<button class="quick-filter" data-filter="rated">Bem avaliados</button>
+<button class="quick-filter" data-filter="recent">Novidades</button>
+</div>
+
+<div class="simple-content-grid">
+<div class="mods-feed" id="modsFeed"></div>
+
+<aside class="side-stack">
+<div class="panel-card">
+<h3>Top downloads</h3>
+<div id="topList" class="mini-list"></div>
+</div>
+
+<div class="panel-card">
+<h3>Recem-chegados</h3>
+<div id="recentList" class="mini-list"></div>
+</div>
+</aside>
+</div>
+</section>
+
+<section class="hub-panel simple-section" id="publishSection">
+<div class="simple-section-head">
+<div>
+<h2>Postar mod</h2>
+<p id="postPermissionHint" class="muted"></p>
+</div>
+</div>
+
+<div class="simple-content-grid">
+<div class="profile-edit-card">
+<form id="modForm" class="profile-edit-form" enctype="multipart/form-data">
+<input type="hidden" name="game" value="minecraft">
+<input type="text" name="title" placeholder="Titulo do mod" required>
+<textarea name="description" rows="5" placeholder="Descricao detalhada do mod" required></textarea>
+<input type="text" name="credits" placeholder="Creditos, equipe ou links">
+<div class="upload-dropzone">
+<strong>Arquivo principal</strong>
+<p id="fileName">Nenhum arquivo selecionado</p>
+<input type="file" name="file" id="fileInput" required>
+</div>
+<div class="upload-dropzone">
+<strong>Banner do mod</strong>
+<p id="bannerName">Nenhum banner selecionado</p>
+<input type="file" name="banner" id="bannerInput">
+</div>
+<button class="btn" type="submit">Enviar para analise</button>
+</form>
+</div>
+
+<aside class="side-stack">
+<div class="panel-card">
+<h3>Dicas rapidas</h3>
+<div class="mini-list">
+<div class="mini-item"><strong>Seja direto</strong><p>Explique o que o mod adiciona logo no comeco.</p></div>
+<div class="mini-item"><strong>Use uma boa capa</strong><p>Um banner claro facilita clique e aprovacao.</p></div>
+<div class="mini-item"><strong>Informe a versao</strong><p>Isso ajuda muito quem vai baixar.</p></div>
+</div>
+</div>
+</aside>
+</div>
+</section>
+</main>
+
+<footer>
+<p>Catalogo mais limpo para encontrar o que importa mais rapido.</p>
+</footer>
+
+<script src="/js/game-hub.js"></script>
+<script>
+createGameHub({
+title: "Minecraft",
+gameKey: "minecraft",
+categoryLabel: "Minecraft",
+fallbackImage: "/img/minezin.png"
+})
+</script>
+</body>
+</html>
